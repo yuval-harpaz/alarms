@@ -8,7 +8,7 @@ attr = [attr,geom];
 attr.MGLSDE_LOC(ismember(attr.MGLSDE_LOC,'חצור-אשדוד')) = {'חצור'};
 attr.MGLSDE_LOC(ismember(attr.MGLSDE_LOC,'תל אביב -יפו')) = {'תל אביב'};
 attr(ismember(attr.MGLSDE_LOC,'חצור הגלילית'),:) = [];
-rockets = readtable('~/Documents/alarm.csv');
+rockets = readtable('~/alarms/data/alarm.csv');
 rockets.locOrig = rockets.loc;
 rockets.loc(contains(rockets.loc,'תל אביב')) = {'תל אביב'};
 rockets.loc(contains(rockets.loc,'אשקלון')) = {'אשקלון'};
@@ -70,7 +70,7 @@ rockets.loc(ismember(rockets.loc,'זנוח')) = {'בית שמש'};
 rockets.loc(ismember(rockets.loc,'כרמית')) = {'לקיה'};
 
 rockets.loc = strrep(rockets.loc,'תעשיון ','');
-XY = readtable('~/Documents/alarmXY.csv');
+XY = readtable('~/alarms/data/alarmXY.csv');
 
 loc = unique(rockets.loc);
 loc = strrep(loc,char([39,39]),'"');
@@ -105,11 +105,12 @@ disp(missing)
 
 
 XYnew = table(loc,X,Y);
+XYnew.N = nan(height(XYnew),1);
 XYnew(isnan(X),:) = [];
 XY = [XY;XYnew];
 [~,order] = sort(XY.loc);
 XY = XY(order,:);
-writetable(XY,'~/Documents/alarmXY.csv','Delimiter',',','WriteVariableNames',true);
+
 
 %% 
 figure;
@@ -122,9 +123,12 @@ axis off
 box off
 ylim([29.5 32.5])
 xlim([34 35.75])
+
 for ii = 1:height(XY)
-    rock(ii,1) = length(unique(rockets.time(ismember(rockets.loc,XY.loc{ii}))));
-    plot(XY.X(ii),XY.Y(ii),'.k','MarkerSize',rock(ii)/3+1);
+    XY.N(ii,1) = length(unique(rockets.time(ismember(rockets.loc,XY.loc{ii}))));
+    if XY.N(ii) > 0
+        plot(XY.X(ii),XY.Y(ii),'.k','MarkerSize',sqrt(XY.N(ii)/pi)/2*10);
+    end
 end
 title('Alarms in Israel')
 set(gcf,'Color','w')
@@ -141,3 +145,6 @@ for ii = 1:3
     hleg(ii) = plot(34.2,32+ii/10,'k.','MarkerSize',sqrt(sz(ii)/pi)/2*10);
 end
 text(repmat(34.3,3,1),32+(0.1:0.1:0.3),{'1','10','100'})
+
+%%
+writetable(XY,'~/alarms/data/alarmXY.csv','Delimiter',',','WriteVariableNames',true)
