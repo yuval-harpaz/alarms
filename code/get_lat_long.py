@@ -61,6 +61,9 @@ for icity, city in enumerate(coo['loc']):
     except:
         print('failed '+city)
 coo.to_csv('/home/innereye/alarms/data/coord.csv',index=False, sep=',')
+
+
+alerts_url = f'https://www.oref.org.il//Shared/Ajax/GetAlarmsHistory.aspx?lang=he&fromDate=01.01.2014&toDate={now_date}&mode=0'
 # googlemaps = pd.read_json('https://maps.googleapis.com/maps/api/geocode/json?address='+location[0]+'&key='+oath+'&language=iw')
 # getakeythere = 'https://www.npmjs.com/package/googleapis'
 # oref_python = 'https://github.com/SgtTepper/RedAlert/blob/main/OrefAlerts.ipynb'
