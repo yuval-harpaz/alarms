@@ -21,12 +21,13 @@ yesterday = datetime.now() - timedelta(days=1)
 yesterday = yesterday.strftime("%d.%m.%Y")
 
 print(now_date)
-alerts_url = f'https://www.oref.org.il//Shared/Ajax/GetAlarmsHistory.aspx?lang=he&fromDate={yesterday}&toDate={now_date}&mode=3'
+# alerts_url = f'https://www.oref.org.il//Shared/Ajax/GetAlarmsHistory.aspx?lang=he&fromDate=01.01.2014&toDate=27.02.2023&mode=0'
+alerts_url = f'https://www.oref.org.il//Shared/Ajax/GetAlarmsHistory.aspx?lang=he&fromDate={yesterday}&toDate={now_date}&mode=0'
 print(alerts_url)
 alerts_ = requests.get(alerts_url)
 news = False
 if len(alerts_.text) == '[]':
-    print('no news')
+    print('empty')
 elif 'Access Denied' in alerts_.text:
     raise Exception('Access denied on this server')
 else:  # some data from the last two days
