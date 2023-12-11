@@ -1,4 +1,4 @@
-name: war dashboard
+name: idf dashboard
 on:
   schedule:
     #- cron: '10-59/20 * * * *'
