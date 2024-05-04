@@ -18,7 +18,8 @@ map = pd.read_csv('data/oct_7_9.csv')
 name = map['eng'].values
 ##
 missing = [x.strip() for x in namee if x.strip() not in name]
-
+##
+matched = pd.read_excel('/home/innereye/Documents/pid (1).xlsx')
 
 # noheb = []
 # for iname in range(len(names)):
