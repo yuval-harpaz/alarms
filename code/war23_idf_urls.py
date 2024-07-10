@@ -12,12 +12,26 @@ if os.path.isdir(local):
     os.chdir(local)
     local = True
 ##
-csv = 'data/deaths_idf.csv'
+idf = pd.read_csv('data/deaths_idf.csv')
+browser = webdriver.Firefox()
+for ii in range(len(idf)):
+    urlp = idf['webpage'][ii]
+    browser.get(urlp)
+    htmlp = browser.page_source
+    if 'z"l' in htmlp:
+        htmlp = htmlp[htmlp.index("small"):]
+        htmlp = htmlp[:htmlp.index('z"l')]
+        en = htmlp[::-1]
+        en = en[:en.index('>')][::-1].strip()
+        idf.at[ii, 'eng'] = en
+idf.to_csv('data/deaths_idf.csv', index=False)
+##
+# csv = 'data/deaths_idf.csv'
 only_new = False
 # if only_new:
 idf = pd.read_csv('data/deaths_idf.csv')
 db = pd.read_csv('data/oct7database.csv')
-nopage = np.where(dfdb['הנצחה'].isnull() & [x in df])[0]
+nopage = np.where(db['הנצחה'].isnull().values & [x in idf['pid'].values for x in db['pid'].values])[0]
 for ii in nopage:
     row = np.where(dfdb['pid'].values == dfprev['pid'][ii])[0]
     if len(row) == 1:
