@@ -42,7 +42,7 @@ for jj in missing:
         prev = jj
         continue
     prev = jj
-    near = np.abs(timet - timed[jj]) < np.timedelta64(10, 's')
+    near = np.abs(timet - timed[jj]) < np.timedelta64(60, 's')
     tomatch = dleshem['data'][jj]
     tomatch = tomatch.split(', ')[0]
     cat = dleshem['category_desc'][jj]
