@@ -1,4 +1,9 @@
-"""find new btl."""
+"""Improved version of war23_nli_scrape.py. First syncs ~/Documents/nli.csv with oct7database.csv:
+adds missing pids and detects NLI ID conflicts between the two sources. Then opens the NLI authority page
+for each relevant pid (either all with an ID, or only those not yet scraped), extracts the name from
+'item_collections', computes Levenshtein distance against the database name, and checks the Harpaz_ID.
+Flags issues ('Name mismatch', 'Wrong Harpaz ID', 'English name', etc.) and saves incrementally to
+~/Documents/nli.csv."""
 import pandas as pd
 # import requests
 import os
