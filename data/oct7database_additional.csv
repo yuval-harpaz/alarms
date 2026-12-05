@@ -1,10 +1,10 @@
-"pid","first name","last name","middle name","nickname","שם פרטי","שם משפחה","שם נוסף","כינוי","הנצחה","Event location (oct7map)","Event location class (oct7map)","Status (oct7map)","Gender","Age","Residence","Country","Role","Party","Status","Event date","Death date","מקום האירוע","מקום המוות","front","סיבת המוות","link"
-2458,,,,,"יוסף","נגר",,,"https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44195",,,,"M",0,"שדרות","ישראל","אזרח",,"died",,2023-12-16,"שדרות",,"Gaza",,
-2459,,,,,"סטיבן","מרכוס","לואיס שמחה אליעזר","סטיבי לייזר","https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44196",,,,"M",62,"עלומים","ישראל","אזרח",,"died",2023-10-07,2023-12-10,"עלומים","עלומים","Gaza","אירוע לבבי","https://www.israelhayom.co.il/news/local/article/16416398"
-2460,,,,,"ישראל","דקר חדד",,"דקי","https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44133",,,,"M",55,"קרית גת","ישראל","אזרח",,"died",2023-10-09,2023-10-09,"קרית גת","קרית גת","Gaza","אירוע לבבי",
-2461,,,,,"פרג’י","מימוני","אפרים",,"https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44143",,,,"M",65,"קרית גת","ישראל","אזרח",,"died",2023-10-10,2023-10-10,"קרית גת","בית חולים","Gaza","אירוע לבבי","https://www.facebook.com/story.php?story_fbid=10160154594217104&id=626592103&rdid=cbO6YVOB06f8SUBM"
-2462,,,,,"שלי","כראדי",,,"https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44151",,,,"F",62,"אשדוד","ישראל","אזרח",,"died",,2023-10-20,"אשדוד",,"Gaza","אזעקה; אירוע לבבי",
-2463,,,,,"דוד","אדרי",,,"https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44155",,,,"M",68,"אופקים","ישראל","אזרח",,"hostage; rescued; died",2023-10-07,2024-02-26,"אופקים",,"Gaza",,
+pid,first name,last name,middle name,nickname,שם פרטי,שם משפחה,שם נוסף,כינוי,הנצחה,Event location (oct7map),Event location class (oct7map),Status (oct7map),Gender,Age,Residence,Country,Role,Party,Status,Event date,Death date,מקום האירוע,מקום המוות,front,סיבת המוות,link
+2458,,,,,יוסף,נגר,,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44195,,,,M,0,שדרות,ישראל,אזרח,,died,,2023-12-16,שדרות,,Gaza,,
+2459,,,,,סטיבן,מרכוס,לואיס שמחה אליעזר,סטיבי לייזר,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44196,,,,M,62,עלומים,ישראל,אזרח,,died,2023-10-07,2023-12-10,עלומים,עלומים,Gaza,אירוע לבבי,https://www.israelhayom.co.il/news/local/article/16416398
+2460,,,,,ישראל,דקר חדד,,דקי,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44133,,,,M,55,קרית גת,ישראל,אזרח,,died,2023-10-09,2023-10-09,קרית גת,קרית גת,Gaza,אירוע לבבי,
+2461,,,,,פרג’י,מימוני,אפרים,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44143,,,,M,65,קרית גת,ישראל,אזרח,,died,2023-10-10,2023-10-10,קרית גת,בית חולים,Gaza,אירוע לבבי,https://www.facebook.com/story.php?story_fbid=10160154594217104&id=626592103&rdid=cbO6YVOB06f8SUBM
+2462,,,,,שלי,כראדי,,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44151,,,,F,62,אשדוד,ישראל,אזרח,,died,,2023-10-20,אשדוד,,Gaza,אזעקה; אירוע לבבי,
+2463,,,,,דוד,אדרי,,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=44155,,,,M,68,אופקים,ישראל,אזרח,,hostage; rescued; died,2023-10-07,2024-02-26,אופקים,,Gaza,,
 2464,,,,,יורי,לוין,,,,,,,M,,כפר עזה,ישראל,אזרח,,kidnapped; escaped,2023-10-07,,כפר עזה,,Gaza,,https://www.youtube.com/watch?v=wQAKNiNeEss
 2465,,,,,טארק,אבו עראר,,,,,,,M,,ערערה,ישראל,רופא,,kidnapped; released,2023-10-07,,צומת שער הנגב,,Gaza,,https://www.israelhayom.co.il/news/local/article/14701421
 2466,,,,,אביגיל,גאדג',,,,,,,F,,כוכב יעקב,ישראל,אזרח,Nova,kidnapped; rescued,2023-10-07,,בין נובה לרעים,,Gaza,,https://www.mako.co.il/news-israel/2023_q4/Article-8f2bafdfd12fb81027.htm
@@ -106,4 +106,4 @@
 2977,Nimisha,Varghese,Kulappurathu,,נימישה,ורגס,קולפורת,,,,,,F,38,בארי,הודו,אזרח,,hostage; released,2023-10-07,,בארי,,Gaza,,https://710360.kan.org.il/beeri/hershkovitz
 2978,,,,,עדי,אלחרר,,,,,,,F,7,חולית,ישראל,אזרח,,hostage; released,2023-10-07,,חולית; ותיקים,,Gaza,,https://www.mako.co.il/news-military/6361323ddea5a810/Article-67fa673093a4b81027.htm
 2979,,,,,אלעזר,וילנסקי,יאיר,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=45825,,,,M,13,מעלות,ישראל,אזרח,,died,2026-10-12,2026-10-12,רכס רמים,רכס רמים,North,נפל,
-2980,,,,,רן,בן חיים,,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=45824,,,,M,47,,ישראל,אזרח,,died,2026-04-02,2026-04-02,,,Iran,אזעקה; לא פורסם,
+2980,,,,,רן,בן חיים,,,https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=45824,,,,M,47,בית שמש,ישראל,אזרח,,died,2026-04-02,2026-04-02,בית שמש,,Iran,אזעקה; לא פורסם,
