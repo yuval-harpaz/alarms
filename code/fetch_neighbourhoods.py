@@ -57,7 +57,8 @@ RENAME = {
     'As Sater': 'As-Sater',
     'Al Amal': 'Al-Amal',
     'Al Karameh': 'Al-Karameh',
-    'Al Mahattah': 'Al-Mahattah',
+    'Al Mahattah': 'Al-Mahatta',
+    'Al Jneineh': 'Al-Jneineh',
 }
 
 
