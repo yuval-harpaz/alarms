@@ -38,6 +38,13 @@ AGENT = {'User-Agent': 'alarms-iron-swords-map/1.0'}
 
 FIELDS = ['name', 'name_ar', 'municipality', 'lat', 'lon', 'pcode']
 
+# OCHA spelling -> the spelling oct7database.csv already uses, so the
+# neighbourhood layer and the people's locations name a place the same way.
+# Filled by hand, one checked pair at a time; a refresh from HDX keeps them.
+RENAME = {
+    'Al Kateebeh': 'Al Katibah',
+}
+
 
 def resource_url():
     with urllib.request.urlopen(
@@ -117,7 +124,8 @@ def main():
         where = next((name for name, geom in areas if geom.contains(point)), '')
         counts[where or '(outside every municipality)'] = \
             counts.get(where or '(outside every municipality)', 0) + 1
-        out.append({'name': row.get('Neighbourh', ''),
+        name = row.get('Neighbourh', '')
+        out.append({'name': RENAME.get(name, name),
                     'name_ar': row.get('NameARB', ''),
                     'municipality': where,
                     'lat': lat, 'lon': lon,
