@@ -535,6 +535,32 @@ class TestKidnapped(unittest.TestCase):
             print(f"kidnapped returned mismatch: {issues} {names}")
         self.assertEqual(names, '')
 
+
+##
+# place names, Hebrew <-> English, by the same checks as code/check_locations.py
+FIX_LOCATIONS = ('to fix: python code/check_locations.py, then python code/fix_locations.py '
+                 '(--terminal without a window), then --apply to review and --apply --write')
+
+
+def location_issues(kind):
+    from check_locations import find_issues
+    found = [i for i in find_issues()[0] if i['kind'] == kind]
+    for i in found:
+        print(f"{kind}: {i['hebrew']} -> {i['english']}  (pids {i['pids'] or '-'})")
+    if found:
+        print(FIX_LOCATIONS)
+    return found
+
+
+class TestLocations(unittest.TestCase):
+    def he_multi_en(self):
+        """one Hebrew place name with more than one English form"""
+        self.assertEqual(len(location_issues('he_multi_en')), 0)
+
+    def segment_inconsistent(self):
+        """one Hebrew segment (between ';') translated differently in different names"""
+        self.assertEqual(len(location_issues('segment_inconsistent')), 0)
+
 ##
 # comparing the website (wix) with oct7database.csv as saved on github, see war23_api.py.
 # getColumns is only asked for the pid column, the data itself is collected pid by pid with getRecords,
@@ -813,6 +839,8 @@ if __name__ == '__main__':
                                               TestKidnapped('returned'),
                                               TestNLI('all_quotes'),
                                               TestNLI('quoted_nli'),
+                                              TestLocations('he_multi_en'),
+                                              TestLocations('segment_inconsistent'),
                                               ]
                                        )
     elif args[1][0] == 'r':
