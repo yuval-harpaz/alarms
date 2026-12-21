@@ -57,8 +57,10 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-def main():
-    quiet = '--quiet' in sys.argv
+def find_issues():
+    """Every issue as a dict (kind, field, hebrew, english, n, pids, note), and
+    a few totals for the summary. Reads the data, writes nothing, so the unit
+    tests in war23_db_tests.py run the very same checks as this script."""
     db, extra = rows(DB), rows(EXTRA)
     with open(LOCDICT, encoding='utf-8') as f:
         locdict = {r['Hebrew'].strip(): r['English'].strip() for r in csv.DictReader(f)}
@@ -164,6 +166,13 @@ def main():
                 ' | '.join(f'{b} ({len(v)}x)' for b, v in sorted(forms.items())), [],
                 'the same Hebrew segment is translated differently')
 
+    return issues, {'places': len(he_seen), 'dictionary': len(locdict),
+                    'unused': len(unused)}
+
+
+def main():
+    quiet = '--quiet' in sys.argv
+    issues, totals = find_issues()
     with open(OUT, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, delimiter='\t',
                            fieldnames=['kind', 'field', 'hebrew', 'english', 'n', 'pids', 'note'])
@@ -181,8 +190,8 @@ def main():
                 if i['kind'] == kind:
                     print(f"  {i['hebrew']:38s} -> {i['english']:50s} "
                           f"{i['n']:>4} people")
-    print(f'\n{len(he_seen)} distinct Hebrew place names, '
-          f'{len(locdict)} dictionary entries, {len(unused)} of them unused')
+    print(f"\n{totals['places']} distinct Hebrew place names, "
+          f"{totals['dictionary']} dictionary entries, {totals['unused']} of them unused")
     print(f'{len(issues)} issues written to {OUT}')
     for kind in sorted(counts):
         print(f'   {counts[kind]:>4}  {kind}')
