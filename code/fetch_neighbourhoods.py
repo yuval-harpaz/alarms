@@ -42,7 +42,22 @@ FIELDS = ['name', 'name_ar', 'municipality', 'lat', 'lon', 'pcode']
 # neighbourhood layer and the people's locations name a place the same way.
 # Filled by hand, one checked pair at a time; a refresh from HDX keeps them.
 RENAME = {
-    'Al Kateebeh': 'Al Katibah',
+    'Al Kateebeh': 'Al-Katibah',
+    'Az Zaitoun': 'Zaytun Quarter',
+    'Tal As-Sultan': 'Tel al-Sultan',
+    'Ash Shabbourah': 'Shabura',
+    'At Tuffah': 'Tuffah',
+    "Al Jala'a": 'Al-Jala',
+    "Ash Sheikh 'Ijleen": 'Sheikh Ijlin',
+    'Ash Sheikh Radwan': 'Sheikh Radwan',
+    'Al Salateen': 'Al-Salaten',
+    'Tal El Hawa': 'Tel al-Hawa',
+    'Ash Sheih Naser': 'Sheikh Nasser',
+    # same spelling as ours but for the dash after the article
+    'As Sater': 'As-Sater',
+    'Al Amal': 'Al-Amal',
+    'Al Karameh': 'Al-Karameh',
+    'Al Mahattah': 'Al-Mahattah',
 }
 
 
