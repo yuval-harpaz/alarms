@@ -14,6 +14,7 @@ together with the number.
 | Other fronts | Should casualties on other fronts on the same dates be counted? Name them: Lebanon, Egypt and the West Bank. |
 | The total number of victims | No question needed, but always say that some cases are missing (see Missing cases). |
 | Soldiers | Only those who fell on duty, or also soldiers who were murdered while on leave? Should accidents and friendly fire be included? |
+| Police, Shin Bet | Only those who fell on duty, or also those who were murdered while off duty? Give both, like soldiers. |
 | Civilians | Should members of local security squads (כיתת כוננות) be included? For victims per kibbutz, usually yes. |
 | Children | Under 18 only, or also 18-year-olds not yet recruited? |
 | The Gaza Strip | Hit there, or died there? Include those killed in captivity? |
@@ -87,11 +88,23 @@ Special cases:
 | Soldiers who fell on duty | `Role` is `חייל` |
 | Soldiers who were not on duty | `Role` is `אזרח` and the memorial link (`הנצחה`) is on `idf.il` |
 | Local security squad | `Role` is `כיתת כוננות`. They acted as soldiers and nearly all have an IDF page, but are residents of the community |
-| Police, Shin Bet, medical, firefighters | `שוטר`, `שב"כ`, `צוות רפואי`, `כבאי` |
+| Police who fell on duty | `Role` is `שוטר` |
+| Police who were not on duty | `Role` is `אזרח` and the memorial link is on `police.gov.il` |
+| Shin Bet who fell on duty | `Role` is `שב"כ` |
+| Shin Bet who were not on duty | `Role` is `אזרח` and the memorial link is on `shabak.gov.il` |
+| Medical, firefighters | `צוות רפואי`, `כבאי` |
 | Civilians | `Role` is `אזרח` |
 
 Soldiers on leave, at the Nova party or with their families for the Simchat Torah weekend, were **murdered**. Those on
 duty **fell**. Keep this distinction in your wording. Do not use an IDF page alone to count soldiers on duty.
+
+**Police follow the same rule.** Everyone with a memorial page on the police site (`lezichram.police.gov.il`) is a police
+victim. Those with `Role` = `שוטר` **fell** on duty, the others were **murdered** off duty: Kim Dukarker (pid 1569), 7 October
+2023, and Elad Winkelstein (pid 2676), al-Funduq in the West Bank, January 2025. So on October 7, 58 police were killed: 57 fell
+and 1 was murdered.
+
+**So do the Shin Bet** (`shabak.gov.il`): 7 were killed, all on October 7. 5 with `Role` = `שב"כ` **fell** on duty, and 2 were
+**murdered** off duty: Ido Edri (pid 737) at the Nova party, and Ilay Nahman (pid 1477) in the shelter at Gama junction.
 
 Later cases of `אזרח` with an IDF page:
 - Eitan Zacks (pid 2776), Beer Sheva, June 2025: a soldier on leave for the weekend, so the rule fits.
@@ -172,9 +185,11 @@ By event date, starting 7 Oct 2023, all fronts:
 | Soldiers on duty (`חייל`) | 237 | 258 | 264 |
 | Civilians (`אזרח`) | 838 | 850 | 853 |
 | of them soldiers not on duty | 21 | 21 | 21 |
+| of them police not on duty | 1 | 1 | 1 |
+| of them Shin Bet not on duty | 2 | 2 | 2 |
 | Security squads (`כיתת כוננות`) | 47 | 47 | 47 |
-| Police (`שוטר`) | 57 | 57 | 57 |
-| Shin Bet / medical / firefighters | 5 / 5 / 4 | 5 / 5 / 4 | 5 / 5 / 4 |
+| Police on duty (`שוטר`) | 57 | 57 | 57 |
+| Shin Bet on duty (`שב"כ`) / medical / firefighters | 5 / 5 / 4 | 5 / 5 / 4 | 5 / 5 / 4 |
 | Under 18 | 39 | 39 | 39 |
 | Front is `Gaza` only | 1,192 | 1,219 | 1,227 |
 
@@ -202,6 +217,10 @@ massacre = massacre[massacre['front'] == 'Gaza']  # only if the user does not wa
 on_duty = massacre[massacre['Role'] == 'חייל']
 idf_page = massacre['הנצחה'].fillna('').str.contains('idf.il')
 off_duty = massacre[(massacre['Role'] == 'אזרח') & idf_page]
+police_page = massacre['הנצחה'].fillna('').str.contains('police.gov.il')
+police_off_duty = massacre[(massacre['Role'] == 'אזרח') & police_page]
+shin_bet_page = massacre['הנצחה'].fillna('').str.contains('shabak.gov.il')
+shin_bet_off_duty = massacre[(massacre['Role'] == 'אזרח') & shin_bet_page]
 in_strip = dead[(dead['Role'] == 'חייל') & dead['מקום האירוע'].fillna('').str.contains('רצועת עזה')]
 rockets = dead[dead['סיבת המוות'] == 'רקטה']
 ```
@@ -448,8 +467,8 @@ entries can be checked. Corrections: info@oct7database.com.
 The [project site](https://www.oct7database.com/team) lists who used or cited it, including:
 - [Amnesty International report](https://www.amnesty.org/en/documents/mde15/0282/2025/en/)
 - [UK 7 October Parliamentary Commission report](https://www.7octparliamentarycommission.co.uk) (Roberts)
-- Yesodot 7, the IDF history journal
-- The Civil Commission's Kinocide report (contribution on family relations between victims)
-- Kan's 7.10.360 virtual museum (used as a starting point)
+- [Yesodot 7](https://www.idf.il/media/x0cj2de2/yesodot_7_165x235_final_010925-compressed.pdf), the IDF history journal
+- The Civil Commission's [Kinocide report](https://www.civilc.org/cco7-1-1) (contribution on family relations between victims)
+- Kan's [7.10.360 virtual museum](https://www.kan.org.il/content-pages/about360) (used as a starting point)
 
 This list is taken from the project site. The cited passages have not been checked yet.
