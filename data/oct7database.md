@@ -13,7 +13,7 @@ together with the number.
 | "October 7" | Only that date (not recommended), or the whole massacre? It did not end at midnight. We recommend 7-9 Oct 2023. The IDF often counts until 11 Oct. |
 | Other fronts | Should casualties on other fronts on the same dates be counted? Name them: Lebanon, Egypt and the West Bank. |
 | The total number of victims | No question needed, but always say that some cases are missing (see Missing cases). |
-| Soldiers | Only those who fell on duty, or also soldiers who were murdered while on leave? |
+| Soldiers | Only those who fell on duty, or also soldiers who were murdered while on leave? Should accidents and friendly fire be included? |
 | Civilians | Should members of local security squads (כיתת כוננות) be included? For victims per kibbutz, usually yes. |
 | Children | Under 18 only, or also 18-year-olds not yet recruited? |
 | The Gaza Strip | Hit there, or died there? Include those killed in captivity? |
@@ -127,6 +127,28 @@ For rockets, follow the [rocket victims map](https://yuval-harpaz.github.io/alar
 Not on the map: mortars (`פצמ"ר`), drones (`כטב"מ`), anti-tank fire (`נ.ט.`), and combined values such as
 `כטב"מ או רקטה`.
 
+### Accidents and friendly fire
+
+Soldiers counted as fallen include those killed in accidents, by friendly fire, and in captivity. When a user asks how many
+soldiers fell, or fell in battle, **tell them this and give the numbers below**.
+
+| Soldiers (`Role` = `חייל`), whole war, 26 Dec 2026 | |
+|---|---|
+| All dead | 902 |
+| Accidents: `סיבת המוות` contains `תאונה` | 60, of them 40 in the Gaza Strip |
+| Friendly fire: contains `בשוגג` or `צה"ל` | 44, of them 3 killed in captivity by IDF shelling |
+| Cause not recorded | 250 |
+
+- **The numbers are a minimum.** The cause is not recorded for every soldier. It is missing for 244 of the 258 soldiers of
+  7-9 October 2023, but for only 6 of the 644 after that.
+- `תאונה` covers different things: operational accidents, explosions of faulty munitions, and road accidents, also inside
+  Israel. **Some of the car accidents may be unrelated to the fighting.** The table does not mark which, so do not guess.
+  `מקום האירוע` and the `story` column in `deaths_idf.csv` may help the user judge a case.
+- The IDF text often says "fell in battle" (נפל בקרב) also when the cause here is an accident (41 of the 60).
+- `ירי \ ירי בשוגג` (3 people, one of them a soldier) means it is not certain whether it was enemy or friendly fire.
+- Civilians were killed by friendly fire too (27, including hostages killed by IDF shelling), and 2 members of security
+  squads.
+
 ## Missing cases
 
 Some suicides related to the war are not in the data. Most were not recognized by the state as war victims, and for
@@ -217,7 +239,7 @@ how many people died in the war, or how the number grew. **It counts differently
 
 | Group in the chart | Rule | 26 Dec 2026 |
 |---|---|---|
-| נופלים (fallen) | `Status` contains `killed`, any `Role` except the two below | 1,029 |
+| נופלים (fallen) | `Status` contains `killed`, any `Role` except the two below; includes accidents, friendly fire and captivity | 1,029 |
 | נרצחים (murdered) | `Status` contains `killed`, `Role` is `אזרח` or `צוות רפואי`; includes soldiers murdered on leave | 1,023 |
 | נפגעים נוספים (additional) | `Status` contains `died` but not `killed`: heart failure, accidents, other indirect causes | 43 |
 | Total | | 2,095 |
@@ -278,7 +300,7 @@ father Roni (pid 2502) in September 2024.
 
 Limits:
 - **Relatives who were not killed or kidnapped are not listed.** The data cannot tell how many children were orphaned, how
-  many parents lost a child, or how many partners were widowed.
+  many parents lost a child, or how many partners were widowed. National Insurance publishes these (see Official numbers).
 - The additional table is not covered, and recent victims may not have been added yet.
 
 ```python
@@ -347,6 +369,75 @@ should be left out of counts of attacks. `threat` 0 is rockets and missiles, 5 i
 infiltration. One event usually has many rows, so say whether you count alerts (rows) or events (unique
 `id`). `id` 0 is not one event: it is shared by alarms from many different days.
 
+## Official numbers
+
+Official bodies publish totals, usually without names. This section shows how our named list compares. It follows a
+[thread by Yuval Harpaz](https://x.com/yuvharpaz/status/2107491381547843996) from 6 Oct 2026
+([readable copy](https://threadreaderapp.com/thread/2107491381547843996.html)). When a user quotes an official number, say
+who published it, when, and who is counted.
+
+### Civilians: a close match
+
+The National Insurance Institute (ביטוח לאומי) [reported on 4 Oct 2026](https://www.btl.gov.il/About/newspapers/Pages/Oct7-info2026.aspx)
+that 1,029 civilians were murdered, not including security forces and security squads. The matching group in our data is the
+dead of both tables with a memorial page on `laad.btl.gov.il`, events until 4 Oct 2026:
+
+| | National Insurance | Our data |
+|---|---|---|
+| Civilians, whole war | 1,029 | 1,025 (992 in the main table, 33 in the additional table) |
+| Men / women | 668 / 361 | 665 / 360 |
+| Foreigners | 88 | 91 (`Country` is not `ישראל`) |
+| On October 7 itself | 778 | 776 by death date in the main table (815 by event date) |
+| Children | 63 | 68 under 18 |
+| Operation Am KeLavi (עם כלביא), 13-24 June 2025 | 35 | 35 |
+
+- Their number for October 7 fits our count by **death date**. This is our inference, they do not say so.
+- We do not know why the number of children differs. They give age groups up to "15-18" without explaining the limit.
+- Our civilians without a page on that site are not in this comparison, e.g. 8 foreign and Gazan workers with no memorial page.
+- Do not confuse this 1,029 with the 1,029 fallen in the cumulative chart (26 Dec 2026). It is a coincidence.
+
+National Insurance also publishes numbers that **our data cannot give**. Quote them with the source: 1,216 orphans, 345 of
+them under 18; 300 widowed (231 women, 69 men); 1,204 bereaved parents, 156 of them left with no other children.
+
+### Security forces: an unexplained gap of about 268
+
+| | |
+|---|---|
+| Ministry of Defense, as quoted in the media | 1,318 (no direct source found) |
+| [IDF memorial site](https://www.idf.il/%D7%A0%D7%95%D7%A4%D7%9C%D7%99%D7%9D/%D7%97%D7%9C%D7%9C%D7%99-%D7%94%D7%9E%D7%9C%D7%97%D7%9E%D7%94/) | 970 |
+| [Police memorial site](https://lezichram.police.gov.il/main/searchResults;isIron=true) | 71 |
+| Shin Bet, and firefighters with an Izkor page | 7 + 2 |
+| Gap | 268 |
+
+All as of 6 Oct 2026, from the thread. In our data at that date: 970 with an IDF page, 70 police, 7 Shin Bet, 2 Izkor.
+
+The IDF site shows its current total at the top of the page, but it blocks automated requests. If you cannot open it, use
+`deaths_idf.csv`, which is copied from it, and give the user the link.
+
+**Our number matches the IDF site exactly**: on 26 Dec 2026 the site shows 973, and we have 973 people with an IDF
+page, the same people as in `deaths_idf.csv`. They are 901 `חייל`, 49 `כיתת כוננות` and 23 `אזרח` (soldiers on leave, and
+Zeev Erlich). So the gap is between the ministry and the IDF site, not between the IDF site and us.
+
+The likely explanation is that the Ministry of Defense also counts soldiers who died during the war in circumstances
+unrelated to it, and who are not listed as fallen of this war. **This is an impression, not a confirmed fact.**
+
+The IDF site counts war dead "whose names were cleared for publication" (חללי המלחמה ששמותיהם הותרו לפרסום), so names that
+were not cleared, if there are any, would be missing there and here. This is also unconfirmed.
+
+The ministry's definition was not published where we looked: its
+[page from that day](https://mod.gov.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%95%D7%9E%D7%91%D7%96%D7%A7%D7%99%D7%9D/%D7%97%D7%93%D7%A9%D7%95%D7%AA-%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F/%D7%A9%D7%9C%D7%95%D7%A9-%D7%A9%D7%A0%D7%99%D7%9D-%D7%9C%D7%9E%D7%9C%D7%97%D7%9E%D7%AA-%D7%94%D7%AA%D7%A7%D7%95%D7%9E%D7%94)
+is about the wounded and has no number of dead. Do not attribute the gap to suicides or to any other specific cause.
+
+### The total
+
+The media total of 2,347 ([Kan](https://www.kan.org.il/content/kan-news/defense/1105599/)) is 1,029 + 1,318, as quoted in the
+thread (the article itself could not be opened for checking, and no source was found for 1,318). Our total at the time was
+2,090, including indirect deaths. Nearly all of the difference is the security forces gap above. If a user asks why our
+total is lower, explain this, and do not present 2,347 as the number killed in the war without this note.
+
+If another official number differs from yours, first check the date range, event date or death date, the soldier/civilian
+definition, and whether the additional table is counted.
+
 ## Credibility
 
 The database is built and maintained by civilian volunteers, and is not an official source. It is cross-checked against
@@ -362,6 +453,3 @@ The [project site](https://www.oct7database.com/team) lists who used or cited it
 - Kan's 7.10.360 virtual museum (used as a starting point)
 
 This list is taken from the project site. The cited passages have not been checked yet.
-
-A comparison with official numbers is planned and not included yet. If your number differs from an official one, first
-check the date range, the soldier/civilian definition, and whether the additional table is counted.
