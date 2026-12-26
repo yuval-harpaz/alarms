@@ -113,7 +113,18 @@ Later cases of `אזרח` with an IDF page:
 
 **Children**: usually `Age` under 18. Most Israelis are recruited at 18, but some 18-year-olds were still in high school
 or not yet recruited. When asked about children, give the under-18 number and mention the 18-year-olds with
-`Role` = `אזרח`. Check for an IDF page: two of them (pid 323 and 2776) were soldiers on leave. `Age` is blank for a few people.
+`Role` = `אזרח`. Check for an IDF page: two of them (pid 323 and 2776) were soldiers on leave.
+
+**A blank `Age` means unknown, not a child.** Never count these people as under 18, and never read a blank as 0 (0 is a real
+age, of babies). In the main table 21 ages are blank:
+- 16 workers from Thailand, all kidnapped and released. **They are adults**: the Thai citizens whose age is recorded are 23 to
+  43 years old in both tables. For comparison, those from Nepal are 23 to 33, and from the Philippines 32 to 49.
+- 5 workers from Gaza, killed at Sha'ar HaNegev junction. Adults too; none of their ages is recorded.
+
+So of the dead, only these 5 have no age. When you give a number by age, say how many ages are missing.
+
+In the additional table 30 ages are blank: 5 Thai workers (adults, as above) and 25 Israelis, **some of whom may be children** (for
+example the Shani and Alziadna families). Do not assume an age for them.
 
 ## Place
 
