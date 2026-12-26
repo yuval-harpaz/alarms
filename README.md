@@ -12,3 +12,5 @@ A [map](https://yuval-harpaz.github.io/alarms/war_deaths23.html) showing war dea
 ### Earthquakes measured in Israel
 [alarms](https://github.com/yuval-harpaz/alarms): Earthquakes data from the Geolocical Survey of Israel is displayed on a [map](https://yuval-harpaz.github.io/alarms/earthquakes_by_time.html), by time of occurrence.<br>
 ![covid19 by vaccunation status](https://github.com/yuval-harpaz/alarms/raw/master/docs/thumb.png?raw=true)
+### Data guide for AI agents and researchers
+How to read, count and cite the database of people killed and kidnapped since 7-Oct-23: [oct7database.md](data/oct7database.md). All data files are listed in [data.md](data/data.md)<br>
