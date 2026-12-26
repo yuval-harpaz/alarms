@@ -898,6 +898,9 @@ def render(records, circles, polygons, localities, neighbourhoods, lang,
             ('__BY_EVENT_DATE__', labels['by_event_date']),
             ('__BY_DEATH_DATE__', labels['by_death_date']),
             ('__BANNER__', banner),
+            # The AI button, docs/ai_chat.js in misc. Public maps only.
+            ('__AI__', '' if private else
+             '    <script src="ai_chat.js" defer></script>\n'),
             ('__CONFIG__', json.dumps(config, ensure_ascii=False)),
             ('__PEOPLE__', json.dumps(records, ensure_ascii=False)),
             ('__CIRCLES__', json.dumps(circles, ensure_ascii=False)),
