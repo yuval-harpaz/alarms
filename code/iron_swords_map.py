@@ -353,7 +353,7 @@ LABELS = {
 # square rather than the outline it gives an address.
 #
 # The sheet wins if it ever gains a coordinate for the same pid.
-APPROX_EVENT = {964: (31.398951, 34.463972)}
+APPROX_EVENT = {964: (31.400281, 34.465286)}
 
 
 def approximate(people):
