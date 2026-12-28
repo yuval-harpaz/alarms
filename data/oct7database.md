@@ -236,6 +236,55 @@ in_strip = dead[(dead['Role'] == 'חייל') & dead['מקום האירוע'].fil
 rockets = dead[dead['סיבת המוות'] == 'רקטה']
 ```
 
+## Who was near whom
+
+The coordinates are in the public map page, not in the csv. Use only that page: exact addresses that were not published
+exist elsewhere, and must not be used, guessed or narrowed down.
+
+```python
+import json, re, urllib.request
+url = 'https://info.oct7database.com/iron_swords_locations.html'
+html = urllib.request.urlopen(url).read().decode('utf-8')
+get = lambda name: json.loads(re.search(r'const ' + name + r' = (\[.*\]);', html).group(1))
+people, circles, polygons = get('PEOPLE'), get('CIRCLES'), get('POLYGONS')
+```
+
+`p` is the `pid`, `d` the event date, `loc` the event place, `dloc` the place of death if different. Each person has one of these:
+
+| Key | Meaning | Distance |
+|---|---|---|
+| `red` (killed or wounded there) or `blue` (kidnapped alive there), `[lat, lon]` | A point of the event | Can be calculated, approximately |
+| `poly`, a name in `POLYGONS` | Only the neighbourhood. The address is known but was **not published, for privacy** | Unknown. Say "in the same neighbourhood" |
+| `circ`, a name in `CIRCLES` | Only the general place, such as the Nova festival. The circle's centre is not where the person was | Rough: kilometres between the centres of two places. In the same place, unknown |
+
+- `ap: 1` marks a point that is approximate: treat it like `circ`. Circles with `general: 1` (Gaza Strip, Gaza envelope, South
+  Lebanon and more) are too large to mean anything about nearness.
+- `white` is the exact place of death when it is not the event place, and `dcirc` the general one. Use them only when asked who
+  *died* near whom, for example in captivity.
+- **Nova: 16 people have only the general place** (`circ` = `פסטיבל נובה`). If asked about them, say that it is likely they died in
+  the vicinity, but that some bodies may have been brought there from kilometres away. The others at Nova have exact points.
+- **Not every point is exact.** `Event location class` in the csv says `Exact location` or `exact` for most of those checked, and
+  `Approximate location` or `General vicinity` for about 120. When it is empty, the precision was not recorded. For rocket victims a
+  point may be only the neighbourhood that was hit, while some are the actual place.
+- The [rocket victims map](https://info.oct7database.com/rockets_victims.html) mostly stands on one point per town
+  (`coord_deaths.csv`, `coord.csv`); a few places, and the 3 interceptor cases, have a point of their own. It leaves out 6 rocket
+  victims in South Lebanon. For distances the page above is better: it has a separate point for most of the hits. Use those two files for a place that is not on it,
+  such as the towns of the additional table, and say that it is town level.
+- **Most people without a point are soldiers who fell in the Gaza Strip** (265 of 363). For nearly all the town or neighbourhood
+  is known, so a rough distance between centres can be given in km. Never give metres, and people who share a circle are not at
+  the same spot.
+- **Towns in the Strip may be wrong.** The reports, from the army or the family, are sometimes inaccurate or treat close places as
+  one, and we still correct them, for example from Jabalia to Beit Lahia. When asked who fell near someone there, look also at
+  neighbouring towns (about 3 km), and say that the place relies on reports.
+- **Compare people of the same event date**, unless asked otherwise. Many places were hit again months later.
+- **Near does not mean together.** The hour and the circumstances are not in the data. Say "near, according to the map", with the
+  date and the distance, and do not conclude that people were in the same incident or saw each other.
+- A user may ask about coordinates instead of a person. Give the date of everyone you name, and if no one is close, say so and
+  name the nearest with their distance.
+- If someone offers information or a correction, ask them to send it to info@oct7database.com.
+- For relatives, combine with `victims_relationship.csv`.
+- People of the additional table are not on the map.
+
 ## Charts, maps and tables
 
 All public materials are listed in <https://info.oct7database.com/materials.html> (Hebrew). When one of them answers the
