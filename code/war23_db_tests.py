@@ -11,15 +11,6 @@ islocal = False
 if os.path.isdir(local):
     os.chdir(local)
     local = True
-    file = open('.txt')
-    url = file.read().split('\n')[0]
-    file.close()
-else:
-    url = os.environ['oct7map']
-try:
-    map7 = pd.read_json(url)
-except:
-    print('no internet?')
 
 
 # data = pd.read_csv('/home/innereye/Documents/oct7database - Data.csv')
