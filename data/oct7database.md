@@ -264,9 +264,8 @@ people, circles, polygons = get('PEOPLE'), get('CIRCLES'), get('POLYGONS')
   *died* near whom, for example in captivity.
 - **Nova: 16 people have only the general place** (`circ` = `פסטיבל נובה`). If asked about them, say that it is likely they died in
   the vicinity, but that some bodies may have been brought there from kilometres away. The others at Nova have exact points.
-- **Not every point is exact.** `Event location class` in the csv says `Exact location` or `exact` for most of those checked, and
-  `Approximate location` or `General vicinity` for about 120. When it is empty, the precision was not recorded. For rocket victims a
-  point may be only the neighbourhood that was hit, while some are the actual place.
+- **Take the precision from the map, not from the csv.** A `red` or `blue` point without `ap` is exact according to the map, and
+  this is more reliable than the column `Event location class`. Ignore that column (and `Death location class`) for now.
 - The [rocket victims map](https://info.oct7database.com/rockets_victims.html) mostly stands on one point per town
   (`coord_deaths.csv`, `coord.csv`); a few places, and the 3 interceptor cases, have a point of their own. It leaves out 6 rocket
   victims in South Lebanon. For distances the page above is better: it has a separate point for most of the hits. Use those two files for a place that is not on it,
