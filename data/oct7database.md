@@ -239,7 +239,8 @@ rockets = dead[dead['סיבת המוות'] == 'רקטה']
 ## Who was near whom
 
 The coordinates are in the public map page, not in the csv. Use only that page: exact addresses that were not published
-exist elsewhere, and must not be used, guessed or narrowed down.
+exist elsewhere, and must not be used, guessed or narrowed down. Coordinates that this page shows for a person or a place are
+public, and can be given when asked, with their precision.
 
 ```python
 import json, re, urllib.request
