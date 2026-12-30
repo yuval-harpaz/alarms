@@ -88,8 +88,8 @@ were kidnapped dead or dying. This section follows a
 `Status` and `סיבת המוות`.
 
 **What the answer must contain, even a short one:**
-- How many were murdered or died in captivity: 42 reached Gaza alive and died there. Of them 26 were murdered by the
-  captors, 11 were killed by IDF shelling or shot by mistake by the IDF, 4 died of wounds, illness or lack of medical care,
+- How many were murdered or died in captivity: 42 reached Gaza alive and died there. Of them 27 were murdered by the
+  captors (in the case of Oded Lifshitz with a doubt, see below), 11 were killed by IDF shelling or shot by mistake by the IDF, 3 died of wounds, illness or lack of medical care,
   and in 1 case (Sahar Baruch) it is not known who shot him. Another 43 were killed before or during the kidnapping, and
   only their bodies reached Gaza.
 - How many were killed by the IDF in captivity: 11, and possibly also Sahar Baruch. Do not say that the cause is unknown for
@@ -111,19 +111,22 @@ of them):
 | How they died | People | pids |
 |---|---|---|
 | Executed in two groups of six, before an IDF strike (Khan Yunis, 14 Feb 2024) or before the IDF arrived (Rafah, 29 Aug 2024) | 12 | 560, 595, 600, 608, 666, 1347; 74, 100, 726, 773, 1336, 1458 |
-| Others murdered in captivity. For some, the date or the circumstances are not fully known | 14 | 19, 135, 183, 417, 482, 551, 552, 553, 564, 584, 643, 1734, 1735, 2382 |
-| Died of wounds, illness or lack of medical care | 4 | 29, 591, 648, 775 |
+| Others murdered in captivity. For some, the date or the circumstances are not fully known | 15 | 19, 135, 183, 417, 482, 551, 552, 553, 564, 584, 591, 643, 1734, 1735, 2382 |
+| Died of wounds, illness or lack of medical care | 3 | 29, 648, 775 |
 | IDF shelling (`הפגזת צה"ל`), for some of them only probable or suspected | 8 | 122, 192, 193, 207, 556, 878, 1636, 1637 |
 | Shot by mistake by the IDF after they escaped (`ירי בשוגג`) | 3 | 310, 1327, 1690 |
 | Shot during a failed rescue attempt, possibly by mistake by the IDF (`ירי \ ירי בשוגג`) | 1 | 1452, Sahar Baruch |
 
-- **"Murdered" has two meanings here.** Directly by the captors: 26, or 27 with Sahar Baruch. In the view of the database
+- **"Murdered" has two meanings here.** Directly by the captors: 27, or 28 with Sahar Baruch. In the view of the database
   team all 42 were murdered, because Hamas held them as human shields. Do not say that all 42 were executed.
 - `killed` in `Status` does not say who killed them, and `סיבת המוות` is filled only for the 12 people of the last three
   rows. Blank means not recorded: do not conclude from it that the captors killed them. Use the pids above.
 - 3 of the 42 died on October 7 itself, after reaching Gaza: Ofir Tzarfati (29), who was brought badly wounded to Shifa
   hospital and was murdered or died of his wounds there, and two workers from Thailand (1734, 1735). A source that counts
   only those who were held for some time may leave them out.
+- Oded Lifshitz (591) is counted as murdered, but **raise the doubt whenever he is reported**: he was kidnapped wounded, and
+  it is not clear whether he died of his first wounds, perhaps because of medical neglect, or was deliberately shot again
+  later.
 - Noa Marciano (482) was wounded in a bombing and later murdered in Shifa hospital.
 - Judy Weinstein Haggai (639) is counted with the 43, but this is not certain (see above).
 
