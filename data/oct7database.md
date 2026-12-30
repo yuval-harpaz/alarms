@@ -58,7 +58,8 @@ Values are separated by `; ` and **the order is the order of events**.
 
 - `killed; kidnapped`: the victim was dead first and the body was kidnapped. This includes people who were mortally
   wounded and kidnapped while dying.
-- `kidnapped; killed`: survived the kidnapping and was killed later, in captivity.
+- `kidnapped; killed`: reached Gaza alive and died there, in captivity. Not always killed by the captors, see
+  [below](#how-many-hostages-were-murdered-in-captivity).
 
 In the additional table only:
 - `hostage`: held in place, usually at home, and not carried from place to place as the `kidnapped` were. Hostages were
@@ -78,6 +79,53 @@ Special cases:
   phone call, and was later kidnapped. It is not clear whether she died of the first wound or was killed in captivity.
 - Hana Katzir (pid 585), `kidnapped; released; died`: died in December 2024, after her release, because of the
   conditions in captivity (no medicines). Mention her separately when it matters.
+
+### How many hostages were murdered in captivity
+
+There is no single agreed number. Reports give 41 or 44, and some say "died in captivity" while including people who
+were kidnapped dead or dying. This section follows a
+[thread by the database team](https://threadreaderapp.com/thread/1983300952108241008.html) (October 2025), checked against
+`Status` and `סיבת המוות`.
+
+**What the answer must contain, even a short one:**
+- How many were murdered or died in captivity: 42 reached Gaza alive and died there. Of them 26 were murdered by the
+  captors, 11 were killed by IDF shelling or shot by mistake by the IDF, 4 died of wounds, illness or lack of medical care,
+  and in 1 case (Sahar Baruch) it is not known who shot him. Another 43 were killed before or during the kidnapping, and
+  only their bodies reached Gaza.
+- How many were killed by the IDF in captivity: 11, and possibly also Sahar Baruch. Do not say that the cause is unknown for
+  the other 30: the table below tells what is known.
+- Why another source has a different number: mostly because of people who were kidnapped dead or dying, and because of the
+  5 people named below. Without the list of names of that source, say that this is the likely reason, not a certain one.
+- About one of the 5 people below: as far as is known they were killed on October 7 and did not reach Gaza alive. Mention
+  the earlier reports, and that no evidence was found for them.
+
+Of the 251 kidnapped, 85 were killed by the attack or in captivity (Hana Katzir, who died after her release, is not one
+of them):
+
+- **43 did not reach Gaza alive** (`Status` starts with `killed; kidnapped`): killed before or during the kidnapping. **Do
+  not count them as killed in captivity.** For 5 of them it was once reported that they may have reached Gaza mortally
+  wounded and died the same day: Tamir Adar (538), Inbar Haiman (767), Eden Zacharia (968), Idan Shtivi (1329) and Chanan
+  Yablonka (1335). The team found no evidence for it. This is one reason for higher numbers elsewhere.
+- **42 reached Gaza alive and died there** (`Status` starts with `kidnapped; killed`):
+
+| How they died | People | pids |
+|---|---|---|
+| Executed in two groups of six, before an IDF strike (Khan Yunis, 14 Feb 2024) or before the IDF arrived (Rafah, 29 Aug 2024) | 12 | 560, 595, 600, 608, 666, 1347; 74, 100, 726, 773, 1336, 1458 |
+| Others murdered in captivity. For some, the date or the circumstances are not fully known | 14 | 19, 135, 183, 417, 482, 551, 552, 553, 564, 584, 643, 1734, 1735, 2382 |
+| Died of wounds, illness or lack of medical care | 4 | 29, 591, 648, 775 |
+| IDF shelling (`הפגזת צה"ל`), for some of them only probable or suspected | 8 | 122, 192, 193, 207, 556, 878, 1636, 1637 |
+| Shot by mistake by the IDF after they escaped (`ירי בשוגג`) | 3 | 310, 1327, 1690 |
+| Shot during a failed rescue attempt, possibly by mistake by the IDF (`ירי \ ירי בשוגג`) | 1 | 1452, Sahar Baruch |
+
+- **"Murdered" has two meanings here.** Directly by the captors: 26, or 27 with Sahar Baruch. In the view of the database
+  team all 42 were murdered, because Hamas held them as human shields. Do not say that all 42 were executed.
+- `killed` in `Status` does not say who killed them, and `סיבת המוות` is filled only for the 12 people of the last three
+  rows. Blank means not recorded: do not conclude from it that the captors killed them. Use the pids above.
+- 3 of the 42 died on October 7 itself, after reaching Gaza: Ofir Tzarfati (29), who was brought badly wounded to Shifa
+  hospital and was murdered or died of his wounds there, and two workers from Thailand (1734, 1735). A source that counts
+  only those who were held for some time may leave them out.
+- Noa Marciano (482) was wounded in a bombing and later murdered in Shifa hospital.
+- Judy Weinstein Haggai (639) is counted with the 43, but this is not certain (see above).
 
 ## Role: soldiers and civilians
 
@@ -212,7 +260,7 @@ when you ask.
 |---|---|
 | Soldiers hit in the Gaza Strip | 476, of whom 433 died there |
 | Soldiers killed in captivity (not included above) | 4 |
-| All killed in captivity | 42 |
+| All killed in captivity, by any cause | 42 |
 | Killed first, body kidnapped | 43 |
 | Rockets and missiles | 121 (Iran 54, Lebanon 47, Gaza 20) |
 | Interceptors | 3 |
