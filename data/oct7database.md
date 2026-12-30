@@ -202,6 +202,10 @@ For rockets, follow the [rocket victims map](https://yuval-harpaz.github.io/alar
 Not on the map: mortars (`פצמ"ר`), drones (`כטב"מ`), anti-tank fire (`נ.ט.`), and combined values such as
 `כטב"מ או רקטה`.
 
+**Two possible causes.** For some people the cause could not be established, but the evidence left only two options. It is
+written with `או` or `\`: `כטב"מ או רקטה` (1), `ירי או רימון` (2), `פצמ"ר או נ.ט.` (2), `ירי \ ירי בשוגג` (3). Do not count them
+as certain: give the number without them, and mention the doubt, for example "121, and 1 more by a rocket or a drone".
+
 ### Accidents and friendly fire
 
 Soldiers counted as fallen include those killed in accidents, by friendly fire, and in captivity. When a user asks how many
@@ -211,7 +215,7 @@ soldiers fell, or fell in battle, **tell them this and give the numbers below**.
 |---|---|
 | All dead | 902 |
 | Accidents: `סיבת המוות` contains `תאונה` | 60, of them 40 in the Gaza Strip |
-| Friendly fire: contains `בשוגג` or `צה"ל` | 44, of them 3 killed in captivity by IDF shelling |
+| Friendly fire: contains `בשוגג` or `צה"ל` | 43, of them 3 killed in captivity by IDF shelling, and 1 more in doubt |
 | Cause not recorded | 250 |
 
 - **The numbers are a minimum.** The cause is not recorded for every soldier. It is missing for 244 of the 258 soldiers of
@@ -221,8 +225,8 @@ soldiers fell, or fell in battle, **tell them this and give the numbers below**.
   `מקום האירוע` and the `story` column in `deaths_idf.csv` may help the user judge a case.
 - The IDF text often says "fell in battle" (נפל בקרב) also when the cause here is an accident (41 of the 60).
 - `ירי \ ירי בשוגג` (3 people, one of them a soldier) means it is not certain whether it was enemy or friendly fire.
-- Civilians were killed by friendly fire too (27, including hostages killed by IDF shelling), and 2 members of security
-  squads.
+- Civilians were killed by friendly fire too (26, including hostages killed by the IDF, and 1 more in doubt), and a member
+  of a security squad (and 1 more in doubt).
 
 ## Missing cases
 
@@ -265,7 +269,7 @@ when you ask.
 | Soldiers killed in captivity (not included above) | 4 |
 | All killed in captivity, by any cause | 42 |
 | Killed first, body kidnapped | 43 |
-| Rockets and missiles | 121 (Iran 54, Lebanon 47, Gaza 20) |
+| Rockets and missiles | 121 (Iran 54, Lebanon 47, Gaza 20), and 1 more in doubt (rocket or drone, Lebanon) |
 | Interceptors | 3 |
 | During sirens (additional table) | 31 |
 | Under 18 | 65 |
