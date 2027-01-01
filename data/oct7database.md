@@ -13,7 +13,7 @@ together with the number.
 | "October 7" | Only that date (not recommended), or the whole massacre? It did not end at midnight. We recommend 7-9 Oct 2023. The IDF often counts until 11 Oct. |
 | Other fronts | Should casualties on other fronts on the same dates be counted? Name them: Lebanon, Egypt and the West Bank. |
 | The total number of victims | No question needed, but always say that some cases are missing (see Missing cases). |
-| Soldiers | Only those who fell on duty, or also soldiers who were murdered while on leave? Should accidents and friendly fire be included? |
+| Soldiers | Only those who fell on duty, or also soldiers who were murdered while on leave? Should accidents and friendly fire be included? **Always give the security squads (כיתת כוננות) as a separate number**, see [Role](#role-soldiers-and-civilians). |
 | Police, Shin Bet | Only those who fell on duty, or also those who were murdered while off duty? Give both, like soldiers. |
 | Civilians | Should members of local security squads (כיתת כוננות) be included? For victims per kibbutz, usually yes. |
 | Children | Under 18 only, or also 18-year-olds not yet recruited? |
@@ -149,7 +149,17 @@ of them):
 Soldiers on leave, at the Nova party or with their families for the Simchat Torah weekend, were **murdered**. Those on
 duty **fell**. Keep this distinction in your wording. Do not use an IDF page alone to count soldiers on duty.
 
-**Police follow the same rule.** Everyone with a memorial page on the police site (`lezichram.police.gov.il`) is a police
+**Whenever you give a number of soldiers, also give the security squads (`כיתת כוננות`) separately**, for the same dates and
+filters, even if the user did not ask about them. The IDF counts nearly all of them among its fallen, so a count of `חייל`
+alone comes out lower than the IDF number. Do not silently add them to the soldiers, and do not leave them out. If there are
+none in the range, say so.
+
+Example: the IDF summary of 2026 (published 1 January 2027) gives 50 dead. By `Death date` in 2026 we have 48 `חייל` and 2
+`כיתת כוננות`: Haim Kalomiti (pid 2949) and Benayahu Mellet (pid 2962). Answer "48 soldiers, and 2 members of security
+squads, together 50, as the IDF counts", not "48". A yearly summary like this counts by `Death date`, not by the default
+`Event date`.
+
+**Police follow the same fell / murdered rule.** Everyone with a memorial page on the police site (`lezichram.police.gov.il`) is a police
 victim. Those with `Role` = `שוטר` **fell** on duty, the others were **murdered** off duty: Kim Dukarker (pid 1569), 7 October
 2023, and Elad Winkelstein (pid 2676), al-Funduq in the West Bank, January 2025. So on October 7, 58 police were killed: 57 fell
 and 1 was murdered.
