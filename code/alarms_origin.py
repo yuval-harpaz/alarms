@@ -83,9 +83,35 @@ def guess_lebanon26(df_toguess, eps_km=15, min_samples=1):
                 pts = points[labels == clust, :]
                 if np.median(pts[:, 1]) > 32.6:
                     if (pts[:, 1].max() - pts[:, 1].min()) * 111 < 25 and (pts[:, 0].max() - pts[:, 0].min()) * 95 < 25:
-                        for idx in irocket:
+                        for idx in irocket[labels == clust]:  # this cluster only, not the whole id
                             df_toguess.at[idx, 'origin'] = 'Lebanon'
     return df_toguess
+
+
+def guess_iran27(alarms, since='2027-01-02', min_south=5, min_north=50, south_lat=32.5):
+    """Fill empty origin with Iran for rocket alarms since the given date, by cluster of locations in each id.
+    A cluster is Iran if it reaches south of south_lat and has more than min_south locations,
+    or if it is all in the north and has more than min_north locations. The rest stays empty.
+    On 2026-02-28 to 2026-06-08 it labels 99% of the Iran rows, 2.7% of the labels are wrong.
+    Returns (alarms, number of rows filled)."""
+    coo = pd.read_csv('data/coord.csv').drop_duplicates('loc').set_index('loc')
+    alarms['origin'] = alarms['origin'].astype(object)
+    rockets = alarms[(alarms['time'] >= since) & (alarms['threat'] == 0)]
+    rockets = rockets[rockets['cities'].map(coo['lat']).fillna(0) > 0]
+    filled = 0
+    for _, ev in rockets.groupby('id'):
+        if not ev['origin'].isnull().any():
+            continue
+        lat = ev['cities'].map(coo['lat']).values
+        labels = clusterize(np.column_stack([ev['cities'].map(coo['long']).values, lat]), eps_km=15, min_samples=1)
+        for clust in np.unique(labels):
+            inc = labels == clust
+            n = ev['cities'][inc].nunique()
+            if n > (min_south if lat[inc].min() < south_lat else min_north):
+                rows = ev.index[inc & ev['origin'].isnull().values]
+                alarms.loc[rows, 'origin'] = 'Iran'
+                filled += len(rows)
+    return alarms, filled
 
 
 
